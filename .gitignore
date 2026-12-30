@@ -36,6 +36,10 @@ yarn-error.log*
 # vercel
 .vercel
 
+# mise local overrides (may contain account tokens)
+mise.local.toml
+.mise.local.toml
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

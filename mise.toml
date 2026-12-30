@@ -1,0 +1,29 @@
+# Per-repo Vercel account configuration (no secrets stored here)
+# Log in once with: mise run vc-login
+
+[env]
+VERCEL_GLOBAL_CONFIG = "{{env.HOME}}/.config/vercel-matangiani"
+
+[tasks.vc]
+description = "Run any Vercel CLI command using the matangiani account config"
+run = 'vercel --global-config "$VERCEL_GLOBAL_CONFIG"'
+
+[tasks.vc-login]
+description = "Log into the matangiani Vercel account (isolated config dir)"
+run = 'vercel login --global-config "$VERCEL_GLOBAL_CONFIG"'
+
+[tasks.vc-whoami]
+description = "Show the active Vercel user for this repo"
+run = 'vercel whoami --global-config "$VERCEL_GLOBAL_CONFIG"'
+
+[tasks.vc-link]
+description = "Link this repo to a project in the matangiani Vercel account"
+run = 'vercel link --global-config "$VERCEL_GLOBAL_CONFIG"'
+
+[tasks.preview]
+description = "Deploy a preview build using the matangiani Vercel account"
+run = 'vercel --global-config "$VERCEL_GLOBAL_CONFIG"'
+
+[tasks.deploy]
+description = "Deploy to production using the matangiani Vercel account"
+run = 'vercel --global-config "$VERCEL_GLOBAL_CONFIG" --prod'
