@@ -1,8 +1,23 @@
-# Per-repo Vercel account configuration (no secrets stored here)
-# Log in once with: mise run vc-login
+# Per-repo Vercel & GitHub account configuration (no secrets stored here)
+# Log in once with:
+#   mise run vc-login
+#   mise run gh-login
 
 [env]
 VERCEL_GLOBAL_CONFIG = "{{env.HOME}}/.config/vercel-matangiani"
+GH_CONFIG_DIR = "{{env.HOME}}/.config/gh-matangiani"
+
+[tasks.gh]
+description = "Run any gh CLI command using the matangiani GitHub config"
+run = 'gh'
+
+[tasks.gh-login]
+description = "Log into the matangiani GitHub account (isolated config dir)"
+run = 'mkdir -p "$GH_CONFIG_DIR" && gh auth login --hostname github.com --git-protocol https'
+
+[tasks.gh-whoami]
+description = "Show the active GitHub user for this repo"
+run = 'gh auth status'
 
 [tasks.vc]
 description = "Run any Vercel CLI command using the matangiani account config"
